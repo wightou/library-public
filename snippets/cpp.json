@@ -2656,6 +2656,26 @@
     ],
     "description": "LIS利用による最長共通部分列の復元"
   },
+  "ランレングス圧縮": {
+    "prefix": "fnrle",
+    "body": [
+      "// ランレングス圧縮",
+      "// 引数：数列a（string、vector等）",
+      "// 返り値：連続する同一要素を{値,個数}で表したvector（空入力の場合は空vector）",
+      "// 計算量：O(N)",
+      "// 空間計算量：O(N)（返り値を含む）",
+      "template<class T>",
+      "vector<pair<typename T::value_type,int>> run_length_encoding(const T& a) {",
+      "  vector<pair<typename T::value_type,int>> result;",
+      "  for (const auto& x : a) {",
+      "    if (result.empty()||result.back().first!=x) result.emplace_back(x,1);",
+      "    else result.back().second++;",
+      "  }",
+      "  return result;",
+      "}"
+    ],
+    "description": "連続する同一要素を値と個数の組に圧縮する"
+  },
   "座標圧縮": {
     "prefix": "fncompression",
     "body": [
